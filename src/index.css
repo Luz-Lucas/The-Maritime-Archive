@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased font-body;
+  }
+
+  h1 {
+    @apply font-display font-semibold;
+  }
+
+  h2 {
+    @apply font-display font-semibold;
+  }
+
+  h3 {
+    @apply font-display font-semibold;
+  }
+
+  p {
+    @apply font-body;
+  }
+
+  a {
+    @apply transition-colors duration-300;
+  }
+}
+
+@layer components {
+  /* Archive Metadata Label */
+  .metadata-label {
+    @apply text-xs font-semibold tracking-metadata uppercase text-archive-muted;
+  }
+
+  /* Archive Panel with Border */
+  .archive-panel-frame {
+    @apply bg-archive-panel border border-archive-border rounded-sm;
+  }
+
+  .archive-panel-frame-light {
+    @apply dark:bg-archive-panel bg-archive-panel-light dark:border-archive-border border-archive-border-light rounded-sm;
+  }
+
+  /* Circular Frame */
+  .circular-frame {
+    @apply relative rounded-full overflow-hidden;
+  }
+
+  .circular-rings {
+    @apply absolute inset-0 pointer-events-none;
+  }
+
+  /* Engraved Divider */
+  .divider-engraved {
+    @apply relative h-px my-8;
+  }
+
+  .divider-engraved::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-archive-border to-transparent opacity-40;
+  }
+
+  .divider-engraved::after {
+    content: '';
+    @apply absolute inset-0 top-px bg-gradient-to-r from-transparent via-archive-gold to-transparent opacity-20;
+  }
+
+  .divider-engraved-light {
+    @apply relative h-px my-8;
+  }
+
+  .divider-engraved-light::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-archive-border-light to-transparent opacity-30;
+  }
+
+  .divider-engraved-light::after {
+    content: '';
+    @apply absolute inset-0 top-px bg-gradient-to-r from-transparent via-archive-brass to-transparent opacity-15;
+  }
+
+  /* Vignette Effect */
+  .vignette {
+    @apply relative overflow-hidden;
+  }
+
+  .vignette::after {
+    content: '';
+    @apply absolute inset-0 pointer-events-none shadow-archive-vignette;
+  }
+
+  .vignette-light {
+    @apply relative overflow-hidden;
+  }
+
+  .vignette-light::after {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Cinematic Depth */
+  .cinematic-depth {
+    @apply shadow-archive-lg;
+  }
+
+  /* Dense Text Block */
+  .dense-text {
+    @apply text-sm leading-relaxed text-archive-text space-y-2;
+  }
+
+  .dense-text-light {
+    @apply text-sm leading-relaxed text-archive-text-light dark:text-archive-text space-y-2;
+  }
+
+  /* Collage Grid Item */
+  .collage-item {
+    @apply break-inside-avoid;
+  }
+
+  /* Archive Link */
+  .archive-link {
+    @apply text-archive-gold hover:text-archive-brass transition-colors duration-300;
+  }
+
+  .archive-link-light {
+    @apply dark:text-archive-gold text-archive-ember dark:hover:text-archive-brass hover:text-archive-gold transition-colors duration-300;
+  }
+
+  /* Focus State */
+  .focus-visible-archive {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-gold focus-visible:ring-offset-2 focus-visible:ring-offset-archive-surface;
+  }
+
+  .focus-visible-archive-light {
+    @apply dark:focus-visible:outline-none dark:focus-visible:ring-2 dark:focus-visible:ring-archive-gold dark:focus-visible:ring-offset-2 dark:focus-visible:ring-offset-archive-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-archive-ember focus-visible:ring-offset-2 focus-visible:ring-offset-archive-panel-light;
+  }
+
+  /* Grain Texture Overlay */
+  .grain-overlay {
+    @apply pointer-events-none absolute inset-0;
+  }
+
+  .grain-overlay::before {
+    content: '';
+    @apply absolute inset-0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' seed='2' /%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5;
+  }
+
+  /* Archive Seal */
+  .archive-seal {
+    @apply relative inline-flex items-center justify-center;
+  }
+
+  .archive-seal::before {
+    content: '◆';
+    @apply absolute text-archive-gold text-xs;
+  }
+
+  /* Subtle Hover Lift */
+  .hover-lift {
+    @apply transition-all duration-300 hover:shadow-archive-lg hover:-translate-y-1;
+  }
+
+  /* Prefers Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      @apply !transition-none !animate-none;
+    }
+  }
+}
+
+/* Scroll Reveal Animation */
+@keyframes scrollReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scroll-reveal {
+  animation: scrollReveal 0.8s ease-out forwards;
+  opacity: 0;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    animation: none;
+    opacity: 1;
+  }
+
+  .gentleFloat,
+  .subtle-drift {
+    animation: none;
+  }
+}
+
+/* Light Mode Adjustments */
+@media (prefers-color-scheme: light) {
+  html:not(.dark) {
+    color-scheme: light;
+  }
+}
